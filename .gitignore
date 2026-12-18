@@ -1,0 +1,15 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local editor / OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local scratch runs (curated outputs/ examples remain tracked)
+outputs/scratch_*/
+outputs/run_*/
+*.tmp

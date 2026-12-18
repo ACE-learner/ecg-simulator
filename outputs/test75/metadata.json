@@ -1,0 +1,50 @@
+{
+  "generator_version": "1.2.0",
+  "model": "ECGSYN dynamical ECG model (McSharry et al., 2003), Python port",
+  "parameters": {
+    "fs": 1000,
+    "beats": 10,
+    "hr": 75.0,
+    "hr_std": 0.0,
+    "noise_mv": 0.02,
+    "lf_hf": 0.5,
+    "seed": 7
+  },
+  "samples": 8000,
+  "duration_s": 8.0,
+  "heartbeat_count": 10,
+  "amplitude_min_mv": -0.4124757070835001,
+  "amplitude_max_mv": 1.217760408923212,
+  "peak_counts": {
+    "none": 7950,
+    "P": 10,
+    "Q": 10,
+    "R": 10,
+    "S": 10,
+    "T": 10
+  },
+  "r_peak_times_s": [
+    0.24,
+    1.04,
+    1.84,
+    2.64,
+    3.44,
+    4.24,
+    5.04,
+    5.84,
+    6.64,
+    7.44
+  ],
+  "rr_mean_s": 0.7999999999999999,
+  "rr_std_s": 5.453105385130469e-16,
+  "noise_model": {
+    "distribution": "uniform",
+    "mean_mv": 0.0,
+    "half_range_mv": 0.02,
+    "peak_to_peak_mv": 0.04,
+    "note": "Added independently at output samples after clean scaling; not Gaussian and not a sampling ADC noise model."
+  },
+  "r_peak_semantics": "Model-derived fiducial indices from the clean trajectory, before additive output noise; these are reference annotations, not detections made on the noisy waveform.",
+  "validation_scope": "Synthetic engineering fixture; implementation checks only, not clinical validation or a calibration reference.",
+  "note": "Synthetic waveform only; not a measurement from a patient."
+}

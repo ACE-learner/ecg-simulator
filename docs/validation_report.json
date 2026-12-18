@@ -1,0 +1,410 @@
+{
+  "title": "ECG 模拟器实现级自检报告",
+  "generated_at": "2026-12-18T22:41:07+08:00",
+  "generator_version": "1.2.0",
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.5.2",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "scope": "implementation checks only; synthetic engineering fixture; not clinical validation or official C/MATLAB golden equivalence",
+  "total_checks": 7,
+  "passed_checks": 7,
+  "all_passed": true,
+  "default_fingerprint_sha256": "4adcef4bfd291448bb99e4641a51b656cd85e2236527230459f7c46e5852a905",
+  "default_fingerprint_matches_golden": true,
+  "limitations": [
+    "No clinical or animal validation.",
+    "No bit-exact comparison against original C/MATLAB ECGSYN has been performed.",
+    "Matrix and HRV example are not exhaustive over all allowed seeds and combinations.",
+    "Float32 NPY storage is lossy relative to in-memory float64.",
+    "R reference annotations are generated before additive output noise."
+  ],
+  "checks": [
+    {
+      "id": "default_structure",
+      "title": "默认参数：数值、采样网格、PQRST 标注与黄金指纹",
+      "passed": true,
+      "summary": "5981 个有限样本，12 个完整 PQRST 周期；固定版本默认输出的数组指纹与黄金值一致（指纹绑定当前实现与运行环境）。",
+      "evidence": {
+        "finite": true,
+        "uniform_time_grid": true,
+        "sample_count_consistent": true,
+        "pqrst_counts": [
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "pqrst_complete": true,
+        "pqrst_cyclic_order": true,
+        "r_count_consistent": true,
+        "clean_r_local_maximum": true,
+        "max_rr_error_ms": null,
+        "samples": 5981,
+        "duration_s": 11.962,
+        "r_times_s": [
+          0.3,
+          1.296,
+          2.262,
+          3.238,
+          4.246,
+          5.26,
+          6.26,
+          7.264,
+          8.288,
+          9.306,
+          10.294,
+          11.27
+        ],
+        "rr_mean_s": 0.9972727272727273,
+        "rr_std_s": 0.018873743185128283,
+        "amplitude_min_mv": -0.4,
+        "amplitude_max_mv": 1.2000000000000002,
+        "fingerprint_sha256": "4adcef4bfd291448bb99e4641a51b656cd85e2236527230459f7c46e5852a905",
+        "expected_fingerprint_sha256": "4adcef4bfd291448bb99e4641a51b656cd85e2236527230459f7c46e5852a905",
+        "fingerprint_matches_golden": true
+      }
+    },
+    {
+      "id": "reproducibility",
+      "title": "同参数同种子可复现，换种子产生不同节律",
+      "passed": true,
+      "summary": "seed=1 独立生成两次，时间、幅值、标记、R 索引逐数组精确相等；seed=2 的波形与 R 索引不同。",
+      "evidence": {
+        "same_seed_arrays_exactly_equal": true,
+        "different_seed_waveform_differs": true,
+        "seed2_fingerprint_sha256": "5805f8b5f1e55fced0ef857024e3d5c7bcb364870bac5ba1fa103c392fd7b7a7"
+      }
+    },
+    {
+      "id": "sampling_and_rate_matrix",
+      "title": "固定节律矩阵：4 种采样率 × 4 种心率",
+      "passed": true,
+      "summary": "16/16 组通过：有限波形、PQRST 各 6 个且顺序正确；最大 R–R 偏差 6.667 ms（受输出采样间隔量化限制）。",
+      "evidence": {
+        "fs_values_hz": [
+          100,
+          250,
+          500,
+          1000
+        ],
+        "hr_values_bpm": [
+          30,
+          60,
+          120,
+          180
+        ],
+        "beats": 6,
+        "hr_std": 0.0,
+        "noise_mv": 0.0,
+        "seed": 7,
+        "rows": [
+          {
+            "fs_hz": 100,
+            "hr_bpm": 30,
+            "passed": true,
+            "max_rr_error_ms": 0.0,
+            "pqrst_counts": [
+              6,
+              6,
+              6,
+              6,
+              6
+            ]
+          },
+          {
+            "fs_hz": 100,
+            "hr_bpm": 60,
+            "passed": true,
+            "max_rr_error_ms": 0.0,
+            "pqrst_counts": [
+              6,
+              6,
+              6,
+              6,
+              6
+            ]
+          },
+          {
+            "fs_hz": 100,
+            "hr_bpm": 120,
+            "passed": true,
+            "max_rr_error_ms": 0.0,
+            "pqrst_counts": [
+              6,
+              6,
+              6,
+              6,
+              6
+            ]
+          },
+          {
+            "fs_hz": 100,
+            "hr_bpm": 180,
+            "passed": true,
+            "max_rr_error_ms": 6.6666666666665435,
+            "pqrst_counts": [
+              6,
+              6,
+              6,
+              6,
+              6
+            ]
+          },
+          {
+            "fs_hz": 250,
+            "hr_bpm": 30,
+            "passed": true,
+            "max_rr_error_ms": 0.0,
+            "pqrst_counts": [
+              6,
+              6,
+              6,
+              6,
+              6
+            ]
+          },
+          {
+            "fs_hz": 250,
+            "hr_bpm": 60,
+            "passed": true,
+            "max_rr_error_ms": 0.0,
+            "pqrst_counts": [
+              6,
+              6,
+              6,
+              6,
+              6
+            ]
+          },
+          {
+            "fs_hz": 250,
+            "hr_bpm": 120,
+            "passed": true,
+            "max_rr_error_ms": 2.220446049250313e-13,
+            "pqrst_counts": [
+              6,
+              6,
+              6,
+              6,
+              6
+            ]
+          },
+          {
+            "fs_hz": 250,
+            "hr_bpm": 180,
+            "passed": true,
+            "max_rr_error_ms": 2.6666666666669836,
+            "pqrst_counts": [
+              6,
+              6,
+              6,
+              6,
+              6
+            ]
+          },
+          {
+            "fs_hz": 500,
+            "hr_bpm": 30,
+            "passed": true,
+            "max_rr_error_ms": 0.0,
+            "pqrst_counts": [
+              6,
+              6,
+              6,
+              6,
+              6
+            ]
+          },
+          {
+            "fs_hz": 500,
+            "hr_bpm": 60,
+            "passed": true,
+            "max_rr_error_ms": 0.0,
+            "pqrst_counts": [
+              6,
+              6,
+              6,
+              6,
+              6
+            ]
+          },
+          {
+            "fs_hz": 500,
+            "hr_bpm": 120,
+            "passed": true,
+            "max_rr_error_ms": 0.0,
+            "pqrst_counts": [
+              6,
+              6,
+              6,
+              6,
+              6
+            ]
+          },
+          {
+            "fs_hz": 500,
+            "hr_bpm": 180,
+            "passed": true,
+            "max_rr_error_ms": 1.333333333333464,
+            "pqrst_counts": [
+              6,
+              6,
+              6,
+              6,
+              6
+            ]
+          },
+          {
+            "fs_hz": 1000,
+            "hr_bpm": 30,
+            "passed": true,
+            "max_rr_error_ms": 8.881784197001252e-13,
+            "pqrst_counts": [
+              6,
+              6,
+              6,
+              6,
+              6
+            ]
+          },
+          {
+            "fs_hz": 1000,
+            "hr_bpm": 60,
+            "passed": true,
+            "max_rr_error_ms": 0.0,
+            "pqrst_counts": [
+              6,
+              6,
+              6,
+              6,
+              6
+            ]
+          },
+          {
+            "fs_hz": 1000,
+            "hr_bpm": 120,
+            "passed": true,
+            "max_rr_error_ms": 0.0,
+            "pqrst_counts": [
+              6,
+              6,
+              6,
+              6,
+              6
+            ]
+          },
+          {
+            "fs_hz": 1000,
+            "hr_bpm": 180,
+            "passed": true,
+            "max_rr_error_ms": 0.6666666666667598,
+            "pqrst_counts": [
+              6,
+              6,
+              6,
+              6,
+              6
+            ]
+          }
+        ],
+        "failures": []
+      }
+    },
+    {
+      "id": "additive_noise_semantics",
+      "title": "加性均匀噪声有界，且不挪动参考标注",
+      "passed": true,
+      "summary": "noise_mv=0.02 时实际逐点扰动为 -0.019999 至 +0.019996 mV，最大绝对值 0.019999 mV；标记和 R 索引与干净信号相同。",
+      "evidence": {
+        "noise_distribution": "uniform[-half_range,+half_range]",
+        "half_range_mv": 0.02,
+        "peak_to_peak_width_mv": 0.04,
+        "observed_max_abs_delta_mv": 0.01999917029266596,
+        "observed_delta_min_mv": -0.01999917029266596,
+        "observed_delta_max_mv": 0.019996037092610233,
+        "markers_identical_to_clean": true,
+        "r_indices_identical_to_clean": true,
+        "clean_annotated_r_local_max": true,
+        "note": "R 标注来自加噪前的模型轨迹；加噪后标注点不保证仍是含噪波形的局部极大值。"
+      }
+    },
+    {
+      "id": "hrv_statistics",
+      "title": "有限时长 RR 统计示例：报告实测偏差，不承诺逐搏精确",
+      "passed": true,
+      "summary": "120 搏、seed=42：目标 60 bpm / σ=1.0 bpm，实测 60.039 bpm / σ=1.120 bpm（样本偏差 0.07% / 11.96%）。",
+      "evidence": {
+        "target_hr_bpm": 60.0,
+        "target_hr_std_bpm": 1.0,
+        "requested_beats": 120,
+        "r_intervals": 119,
+        "achieved_mean_hr_bpm": 60.039353525840475,
+        "achieved_hr_std_bpm": 1.119646533695165,
+        "mean_error_percent": 0.0655892097341256,
+        "std_error_percent": 11.964653369516508,
+        "rr_min_s": 0.9579999999999984,
+        "rr_max_s": 1.0399999999999991,
+        "acceptance": "mean rel error <=2%; std rel error <=25% for this finite sample only"
+      }
+    },
+    {
+      "id": "parameter_guardrails",
+      "title": "参数护栏：越界或非有限值在重计算前给出清晰错误",
+      "passed": true,
+      "summary": "5/5 个越界案例被 ValueError 拦截；这是输入范围保护，不等同于对全部边界组合的穷尽证明。",
+      "evidence": {
+        "cases": [
+          {
+            "case": "fs=50 below supported sampling envelope",
+            "raised_expected_ValueError": true,
+            "message": "fs is outside the supported range 100..4000 Hz"
+          },
+          {
+            "case": "hr_std exceeds 0.25*hr",
+            "raised_expected_ValueError": true,
+            "message": "hr_std is too large relative to hr: keep hr_std <= 0.25*hr (<= 10 bpm at hr=40)"
+          },
+          {
+            "case": "negative noise",
+            "raised_expected_ValueError": true,
+            "message": "noise_mv is outside the supported range 0..1 mV"
+          },
+          {
+            "case": "non-finite heart rate",
+            "raised_expected_ValueError": true,
+            "message": "hr must be a finite number"
+          },
+          {
+            "case": "non-integer beat count",
+            "raised_expected_ValueError": true,
+            "message": "beats must be a whole number"
+          }
+        ]
+      }
+    },
+    {
+      "id": "export_contract",
+      "title": "导出契约：CSV 表头、metadata 版本/语义字段与 NPY 精度",
+      "passed": true,
+      "summary": "CSV 表头与字段约定一致；metadata 记录生成器版本、均匀噪声边界和 R 参考标记语义；NPY 为 float32，两次时间/幅值转换误差见证据。",
+      "evidence": {
+        "metadata_generator_version": "1.2.0",
+        "metadata_has_noise_model": true,
+        "metadata_has_r_semantics": true,
+        "csv_header": "time_s,amplitude_mv,marker",
+        "r_csv_header": "sample_index,time_s,amplitude_mv,rr_s",
+        "npy_shape": [
+          5981,
+          2
+        ],
+        "npy_dtype": "float32",
+        "npy_time_max_abs_error_s": 4.7302246208857923e-07,
+        "npy_signal_max_abs_error_mv": 5.753905751859634e-08,
+        "npy_roundtrip_float32_bounded": true
+      }
+    }
+  ]
+}
