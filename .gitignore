@@ -12,4 +12,7 @@ Thumbs.db
 # Local scratch runs (curated outputs/ examples remain tracked)
 outputs/scratch_*/
 outputs/run_*/
+outputs/paired_*/
+outputs/platform_*/
+outputs/motion_*/
 *.tmp

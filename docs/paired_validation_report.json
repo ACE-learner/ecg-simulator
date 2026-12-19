@@ -1,0 +1,112 @@
+{
+  "software_version": "1.4.0",
+  "paired_schema": "paired_echo_ecg/v1",
+  "paired_layer_version": "1.4.0",
+  "python": "3.13.5",
+  "numpy": "2.5.2",
+  "scipy": "1.18.1",
+  "dataset_path": "D:\\学习资料\\data\\database_2d_simulations_uffc",
+  "tests": {
+    "default": {
+      "checks": {
+        "duration": true,
+        "samples_grid": true,
+        "frame_grid": true,
+        "anchor_time": true,
+        "r_events": true,
+        "pair_table": true,
+        "event_table": true,
+        "rr_structure": true,
+        "rr_phase_between_events": true
+      },
+      "frames": 54,
+      "shape_h_w": [
+        585,
+        717
+      ],
+      "ecg_samples": 1350,
+      "r_events": 3,
+      "r_event_times_s": [
+        0.0,
+        0.996,
+        1.9620000000000002
+      ],
+      "anchor_target_s": 0.0,
+      "anchor_achieved_s": 0.0,
+      "anchor_abs_error_s": 0.0
+    },
+    "reproducibility": {
+      "same_seed_arrays_equal": true,
+      "different_seed_signal_differs": true
+    },
+    "noise_before_shift": {
+      "max_abs_delta_mv": 0.01995567380451353,
+      "within_0p02_mv": true,
+      "r_times_unchanged": true
+    },
+    "custom_nonzero_anchor": {
+      "checks": {
+        "duration": true,
+        "samples_grid": true,
+        "frame_grid": true,
+        "anchor_time": true,
+        "r_events": true,
+        "pair_table": true,
+        "event_table": true,
+        "rr_structure": true,
+        "rr_phase_between_events": true
+      },
+      "frames": 54,
+      "shape_h_w": [
+        585,
+        717
+      ],
+      "ecg_samples": 2160,
+      "r_events": 3,
+      "r_event_times_s": [
+        0.52,
+        1.3099999999999996,
+        2.133
+      ],
+      "anchor_target_s": 0.52,
+      "anchor_achieved_s": 0.52,
+      "anchor_abs_error_s": 0.0
+    },
+    "invalid_inputs_rejected": {
+      "fps_too_low": true,
+      "fps_too_high": true,
+      "fps_nan": true,
+      "fps_bool": true,
+      "anchor_negative": true,
+      "anchor_float": true,
+      "anchor_bool": true,
+      "sequence_mismatch": true,
+      "ecg_fs_too_low": true,
+      "hr_too_low": true
+    },
+    "export_contract": {
+      "files_present": true,
+      "raw_echo_roundtrip_exact": true,
+      "ground_truth_roundtrip_exact": true,
+      "ecg_npy_float32_shape_n_2": true,
+      "r_rows": 3,
+      "pair_rows": 54,
+      "ecg_csv_rows": 1350,
+      "csv_amplitude_max_abs_error_mv": 4.998084481011578e-10,
+      "metadata_counts": {
+        "echo_frames": 54,
+        "ecg_samples": 1350,
+        "r_events_in_window": 3
+      },
+      "metadata_echo": {
+        "points_per_frame": 180,
+        "ground_truth_complete_points_first_frame": 180,
+        "ground_truth_nan_values_all_frames": 0
+      },
+      "metadata_alignment_anchor_error_s": 0.0
+    }
+  },
+  "all_checks_passed": true,
+  "elapsed_s": 4.69,
+  "generated_at": "2026-12-19T00:54:17+08:00"
+}

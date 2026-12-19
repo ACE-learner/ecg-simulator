@@ -1,0 +1,418 @@
+{
+  "report": "motion-driven constraint pairing validation",
+  "created_utc": "2026-12-19T11:37:10.364775+00:00",
+  "software_version": "1.6.0",
+  "generator_version": "1.3.0",
+  "motion_pairing_version": "1.0.0",
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "dataset_root_name": "database_2d_simulations_uffc",
+  "dataset_source": "local KU Leuven dataset: default ESAOTE/A2C/normal sequence",
+  "checks_passed": 78,
+  "checks_total": 78,
+  "all_checks_pass": true,
+  "checks": [
+    {
+      "name": "explicit RR fs=500 beats=6: count",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "explicit RR fs=500 beats=6: cumulative boundaries within one sample",
+      "passed": true,
+      "detail": "max=3.33067e-13ms"
+    },
+    {
+      "name": "explicit RR fs=500 beats=6: finite sample grid and waveform",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "explicit RR fs=500 beats=6: morphology uses full model markers",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "explicit RR deterministic for same seed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "explicit RR different seed changes only noise draw when noise>0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "explicit RR fs=1000 beats=8: count",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "explicit RR fs=1000 beats=8: cumulative boundaries within one sample",
+      "passed": true,
+      "detail": "max=1ms"
+    },
+    {
+      "name": "explicit RR fs=1000 beats=8: finite sample grid and waveform",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "explicit RR fs=1000 beats=8: morphology uses full model markers",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "explicit RR fs=100 beats=2: count",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "explicit RR fs=100 beats=2: cumulative boundaries within one sample",
+      "passed": true,
+      "detail": "max=0ms"
+    },
+    {
+      "name": "explicit RR fs=100 beats=2: finite sample grid and waveform",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "explicit RR fs=100 beats=2: morphology uses full model markers",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "explicit RR fs=2000 beats=11: count",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "explicit RR fs=2000 beats=11: cumulative boundaries within one sample",
+      "passed": true,
+      "detail": "max=0.5ms"
+    },
+    {
+      "name": "explicit RR fs=2000 beats=11: finite sample grid and waveform",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "explicit RR fs=2000 beats=11: morphology uses full model markers",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "RR length too short",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "RR length too long",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "RR zero",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "RR negative",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "RR NaN",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "RR above 3 s",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "RR below .25 s",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "RR booleans",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "RR nested",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "RR string",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "default motion quality gates pass",
+      "passed": true,
+      "detail": "flags={'complete_points': True, 'pca_two_component_energy': True, 'loop_winding': True, 'positive_angular_progression': True, 'angular_isotonic_fit': True, 'trajectory_radius_stability': True}"
+    },
+    {
+      "name": "default B-mode shape preserved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "default complete ground-truth tracks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "PCA top-two energy >= 90%",
+      "passed": true,
+      "detail": "0.982360"
+    },
+    {
+      "name": "geometry progresses through a loop",
+      "passed": true,
+      "detail": "0.957583 turn"
+    },
+    {
+      "name": "plateau monotone phase covers 0..1 exactly",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "default constrained R landmarks [0,500]",
+      "passed": true,
+      "detail": "time=[0.0, 1.0]"
+    },
+    {
+      "name": "default output rules pass",
+      "passed": true,
+      "detail": "{'motion_quality_all_passed': True, 'r_landmark_count_is_two': True, 'rr_quantization_within_one_sample': True, 'mechanical_phase_endpoints': True, 'mechanical_phase_monotone': True, 'signal_mechanical_phase_monotone': True, 'r0_locked_to_phase_zero': True, 'r1_locked_to_phase_one': True, 'ecg_finite': True, 'ecg_duration_matches_realised_rr': True}"
+    },
+    {
+      "name": "R0 and R1 mechanical phase 0 and 1",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "one-to-one loop time base: 54 frames at 53 fps over 1 s",
+      "passed": true,
+      "detail": "fps=53.0"
+    },
+    {
+      "name": "ECG samples cover both endpoints",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "mechanical phase at ECG samples monotone 0..1",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pair matrix has one row per ECG sample",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "custom period/fs: explicit constrained RR within one sample",
+      "passed": true,
+      "detail": "requested=0.83 achieved=0.8293333333333334 error_ms=0.6666666666665932"
+    },
+    {
+      "name": "custom period: all realised frames lie on shared clock",
+      "passed": true,
+      "detail": "T_rr=0.829333333s fps=63.906752"
+    },
+    {
+      "name": "custom period: R times coincide with acoustic-frame clock endpoints",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "noise keeps reference R phases and sample count",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "same parameters and seed reproduce arrays exactly",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "different seed changes noisy waveform, preserves labels",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "guard period NaN",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "guard period inf",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "guard period bool",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "guard period too small",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "guard period too large",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "guard fs bool",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "guard fs float",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "guard fs low",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "guard fs high",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "guard seed negative",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "guard seed float",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "guard noise negative",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "guard noise too large",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "guard noise NaN",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "guard bad vendor",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "guard bad view",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "guard bad motion",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "degenerate/no-loop trajectory rejected",
+      "passed": true,
+      "detail": "ValueError raised before output"
+    },
+    {
+      "name": "manifest schema and no NaN JSON",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "all export artifacts exist and PNG non-empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw B-mode frames exact roundtrip",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ground truth and shared acoustic clock exact roundtrip",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "mechanical phase and PCA scores exact roundtrip",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ECG amplitude/mechanical-phase join arrays roundtrip",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ECG float32 N×2 export",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV row counts match ECG/R/frame arrays",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "per-sample CSV amplitude and phase text roundtrip tight",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "R table exact indices, phases and RR",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "per-frame nearest ECG sample ≤ half sample period",
+      "passed": true,
+      "detail": "max_time_error=0.981132ms"
+    },
+    {
+      "name": "per-frame table mechanical phases match exported phase with frame clock",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest recognises synthetic constrained fixture, not clinical truth",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "all_dataset": {
+    "performed": false,
+    "sequence_count": 0,
+    "passed_count": 0,
+    "failures": [],
+    "elapsed_s": null,
+    "rows": []
+  }
+}

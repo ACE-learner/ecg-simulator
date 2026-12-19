@@ -35,7 +35,7 @@ from pathlib import Path
 import numpy as np
 
 
-GENERATOR_VERSION = "1.2.0"
+GENERATOR_VERSION = "1.3.0"
 
 
 @dataclass
@@ -237,6 +237,123 @@ def generate_ecg(params: ECGParams):
     if params.noise_mv:
         signal += params.noise_mv * rng.uniform(-1.0, 1.0, len(signal))
 
+    r_indices = np.flatnonzero(markers == 3)
+    if len(r_indices) != params.beats:
+        raise RuntimeError(f"Expected {params.beats} complete R peaks, detected {len(r_indices)}")
+    return time_s, signal, markers, r_indices
+
+
+def generate_ecg_with_rr(params: ECGParams, rr_intervals_s):
+    """Generate ECGSYN with an explicit beat-to-beat RR schedule.
+
+    ``rr_intervals_s`` contains the intervals between consecutive exported
+    R peaks, so it must have ``params.beats - 1`` positive finite entries.
+    The interval schedule replaces the stochastic heart-rate/HRV process,
+    but the same 3-D ECGSYN dynamics, fiducial attractors, RK4 integration,
+    peak annotation and amplitude scaling are used.  A short constant warm-up
+    removes the initial condition; two trailing intervals let the last kept
+    R peak be detected and its T wave be represented.
+
+    R landmarks fall on the prescribed cumulative boundaries (subject only
+    to output-sample rounding).  The returned time axis keeps the same
+    convention as :func:`generate_ecg`: it starts shortly before the first
+    exported R peak; thus the first R is not at time zero.
+
+    This is a controlled synthetic generation primitive.  It does not infer
+    physiology from the prescribed intervals or validate them clinically.
+    """
+    validate_parameters(params)
+    try:
+        raw_intervals = np.asarray(rr_intervals_s)
+        if raw_intervals.dtype.kind == "b":
+            raise ValueError("rr_intervals_s must not contain booleans")
+        intervals = np.asarray(rr_intervals_s, dtype=np.float64)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("rr_intervals_s must be a one-dimensional numeric sequence") from exc
+    if intervals.ndim != 1 or intervals.size != params.beats - 1:
+        raise ValueError("rr_intervals_s must contain exactly beats - 1 RR intervals")
+    if (not np.all(np.isfinite(intervals)) or np.any(intervals <= 0.0)
+            or np.any(intervals < 0.25 - 1e-12) or np.any(intervals > 3.0 + 1e-12)):
+        raise ValueError("each prescribed RR interval must be finite and within 0.25..3.0 s")
+    mean_rr = float(np.mean(intervals))
+    effective_hr = 60.0 / mean_rr
+    if not 20.0 <= effective_hr <= 240.0:
+        raise ValueError("mean prescribed RR implies a heart rate outside 20..240 bpm")
+
+    rng = np.random.default_rng(params.seed)
+    q = max(1, int(round(1024.0 / params.fs)))
+    sfint = q * params.fs
+    h = 1.0 / sfint
+    warmup_beats = 2
+    trailing_beats = 2
+    # Explicitly construct the piecewise angular speed beat by beat.  Do not
+    # feed these intervals to the legacy stochastic rr_process: that path is
+    # intentionally preserved for generate_ecg's golden regression.
+    warmup_rr = float(np.median(intervals))
+    schedule = np.concatenate((np.full(warmup_beats, warmup_rr), intervals,
+                               np.full(trailing_beats, warmup_rr)))
+    boundaries = np.rint(np.cumsum(schedule) / h).astype(np.int64)
+    starts = np.r_[0, boundaries[:-1]]
+    nt = int(boundaries[-1]) + 1
+    rr_piecewise = np.empty(nt, dtype=np.float64)
+    for start_i, end_i, rr_value in zip(starts, boundaries, schedule):
+        rr_piecewise[start_i : end_i + 1] = rr_value
+
+    ti = np.radians([-60.0, -15.0, 0.0, 15.0, 90.0])
+    ai = np.array([1.2, -5.0, 30.0, -7.5, 0.75], dtype=np.float64)
+    bi = np.array([0.25, 0.1, 0.1, 0.1, 0.4], dtype=np.float64)
+    hrfact = math.sqrt(effective_hr / 60.0)
+    hrfact2 = math.sqrt(hrfact)
+    bi *= hrfact
+    ti *= np.array([hrfact2, hrfact, 1.0, hrfact, 1.0])
+
+    state = np.array([1.0, 0.0, 0.04], dtype=np.float64)
+    trace = np.empty((nt, 3), dtype=np.float64)
+    for i in range(nt):
+        trace[i] = state
+        t = i * h
+        k1 = _derivative(t, state, rr_piecewise, h, ti, ai, bi)
+        k2 = _derivative(t + h / 2, state + h * k1 / 2, rr_piecewise, h, ti, ai, bi)
+        k3 = _derivative(t + h / 2, state + h * k2 / 2, rr_piecewise, h, ti, ai, bi)
+        k4 = _derivative(t + h, state + h * k3, rr_piecewise, h, ti, ai, bi)
+        state = state + h * (k1 + 2 * k2 + 2 * k3 + k4) / 6
+
+    trace = trace[::q]
+    n = len(trace)
+    time_full = np.arange(n, dtype=np.float64) / params.fs
+    x, y, z = trace[:, 0].copy(), trace[:, 1].copy(), trace[:, 2].copy()
+    ipeak = np.zeros(n, dtype=np.uint8)
+    _detect_peaks(ipeak, x, y, z, params.fs, ti)
+
+    # An R wave is expected at the end of each prescription boundary.  The
+    # angular ODE has theta' = omega exactly, so these are deterministic
+    # phase landmarks rather than peaks detected from noisy output samples.
+    expected = boundaries[warmup_beats - 1 : warmup_beats + len(intervals)] // q
+    all_r = np.flatnonzero(ipeak == 3)
+    matched = []
+    for expected_i in expected:
+        nearest = all_r[int(np.argmin(np.abs(all_r - expected_i)))]
+        if abs(int(nearest) - int(expected_i)) > 1:
+            raise RuntimeError("Internal prescribed-R landmark was not recovered by ECGSYN")
+        matched.append(int(nearest))
+    r_first = matched[0]
+    r_after_last = int(boundaries[warmup_beats + len(intervals)] // q)
+    if r_after_last <= matched[-1] or r_after_last >= n:
+        raise RuntimeError("Insufficient trailing ECGSYN integration for prescribed schedule")
+    lead = int(round(0.30 * float(np.median(intervals)) * params.fs))
+    start = max(0, r_first - lead)
+    end = r_after_last - lead
+    if end <= start or end > n:
+        raise RuntimeError("Invalid trim window for prescribed RR schedule")
+    time_s = time_full[start:end] - time_full[start]
+    signal_trace = z[start:end].copy()
+    markers = ipeak[start:end].copy()
+    zmin, zmax = float(np.min(signal_trace)), float(np.max(signal_trace))
+    if not math.isfinite(zmin) or not math.isfinite(zmax) or zmax <= zmin:
+        raise RuntimeError("Degenerate ECGSYN waveform for prescribed RR schedule")
+    signal = (signal_trace - zmin) * 1.6 / (zmax - zmin) - 0.4
+    if params.noise_mv:
+        signal += params.noise_mv * rng.uniform(-1.0, 1.0, len(signal))
     r_indices = np.flatnonzero(markers == 3)
     if len(r_indices) != params.beats:
         raise RuntimeError(f"Expected {params.beats} complete R peaks, detected {len(r_indices)}")
